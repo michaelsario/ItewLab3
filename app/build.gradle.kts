@@ -36,6 +36,11 @@ android {
 }
 
 dependencies {
+    implementation(platform("androidx.compose:compose-bom:<androidx.compose.material3 version>"))
+            implementation("androidx.compose.material3:material3")
+            implementation("androidx.compose.ui:ui-tooling-preview")
+            implementation("androidx.compose.material:material-icons-extended")
+            debugImplementation("androidx.compose.ui:ui-tooling")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
