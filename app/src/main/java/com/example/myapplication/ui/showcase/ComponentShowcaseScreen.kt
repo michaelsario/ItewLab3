@@ -19,6 +19,7 @@ fun ComponentShowcaseScreen(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -40,6 +41,7 @@ fun ComponentShowcaseScreen(
                     enabled = dynamicSupported
                 )
             }
+            KitSearchBar(value = query, onValueChange = { query = it })
             KitTextField(
                 value = name,
                 onValueChange = { name = it },
